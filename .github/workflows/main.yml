@@ -1,0 +1,17 @@
+name: Convert to text
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y pandoc
+      - run: pandoc input.docx -t plain -o output.txt
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add output.txt
+          git commit -m "Add text version"
+          git push
